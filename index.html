@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porquito | EditWorks — Edición de Video & Clips</title>
+    <style>
+        /* VARIABLES DE COLOR (Basadas en tu marca) */
+        :root {
+            --bg-dark: #0d0b14;       /* Fondo oscuro principal */
+            --bg-card: #161322;       /* Fondo de tarjetas y bloques */
+            --brand-blue: #3b5ccc;    /* El azul característico de tu pañuelo/marca */
+            --brand-light-blue: #577cff; /* Azul brillante para enlaces/botones */
+            --text-main: #f0eff5;     /* Texto claro principal */
+            --text-muted: #9c98b3;    /* Texto secundario/desactivado */
+            --pink-accent: #ff6584;   /* Toque rosa/salmón para las orejitas del logo */
+        }
+
+        /* ESTILOS GENERALES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        a {
+            color: var(--brand-light-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: #ffffff;
+        }
+
+        /* ENCABEZADO / HERO */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(180deg, #19162b 0%, var(--bg-dark) 100%);
+            border-bottom: 1px solid #231f3a;
+        }
+
+        /* Espacio reservado para tu logo o mascota */
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px auto;
+            background-color: var(--bg-card);
+            border: 3px solid var(--brand-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--brand-light-blue);
+            overflow: hidden;
+        }
+
+        /* Cuando subas tu imagen a la web, esta línea la centrará automáticamente */
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        header .tagline {
+            color: var(--brand-light-blue);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* SECCIONES */
+        section {
+            margin-top: 50px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--brand-blue);
+            padding-left: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* PORTAFOLIO (VIDEOS) */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background-color: var(--bg-card);
+            border: 1px solid #231f3a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--brand-blue);
+        }
+
+        /* Contenedor responsivo para videos de YouTube (16:9 o Shorts) */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación de aspecto para videos horizontales */
+            height: 0;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* Clase especial para adaptar la miniatura a formato vertical Short */
+        .video-container.short-format {
+            padding-bottom: 177.78%; /* Proporción 9:16 vertical */
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .video-info h3 {
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .video-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* TARIFAS Y PRECIOS */
+        .prices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .price-card {
+            background-color: var(--bg-card);
+            border: 1px solid #231f3a;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--brand-blue);
+        }
+
+        .price-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--brand-light-blue);
+            margin: 15px 0;
+        }
+
+        .price-tag span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .price-features {
+            text-align: left;
+            list-style: none;
+            margin: 20px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .price-features li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .price-features li::before {
+            content: "✓";
+            color: var(--brand-light-blue);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* MÉTODOS DE PAGO y CONTACTO */
+        .payment-methods {
+            background-color: var(--bg-card);
+            border: 1px solid #231f3a;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .payment-item {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-item span.icon {
+            color: var(--brand-light-blue);
+        }
+
+        /* REDES SOCIALES / BOTONES */
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-social {
+            background-color: #1c192e;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: 1px solid #2d284a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-social:hover {
+            background-color: var(--brand-blue);
+            border-color: var(--brand-light-blue);
+        }
+
+        .discord-tag {
+            background-color: #23203c;
+            border: 1px dashed var(--brand-blue);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: monospace;
+        }
+
+        /* TÉRMINOS Y CONDICIONES */
+        .tos-block {
+            background-color: var(--bg-card);
+            border: 1px solid #231f3a;
+            border-radius: 8px;
+            padding: 25px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .tos-block h3 {
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .tos-block ol {
+            padding-left: 20px;
+        }
+
+        .tos-block li {
+            margin-bottom: 10px;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .prices-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo-placeholder">Porquito</div>
+            <h1>Porquito | EditWorks</h1>
+            <div class="tagline">Edición de Video Dinámica para Creadores de Contenido & Vtubers</div>
+            <p>
+                Agarro tus directos o videos largos y los convierto en piezas rápidas, dinámicas y adictivas para tus redes sociales. Todo el trabajo se hace de manera manual cuidando el timing exacto y la retención.
+            </p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section id="portfolio">
+            <h2>Portafolio / Muestras</h2>
+            <div class="portfolio-grid">
+                
+                <div class="video-card">
+                    <div class="video-container short-format">
+                        <iframe src="https://www.youtube.com/embed/u5Jlo6cygOI" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Buscaminas (Tensión y Ritmo)</h3>
+                        <p>Himeko Nagase | YandereLive</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-container short-format">
+                        <iframe src="https://www.youtube.com/embed/3t8KaLvBIB8" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Storytime / Anécdota</h3>
+                        <p>Shizune Ishikuro | YandereLive</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/69N62Vb2cUc" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>El Lokeron (Formato Animado)</h3>
+                        <p>Zabasu Draconis</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="pricing">
+            <h2>Mis Tarifas</h2>
+            <div class="prices-grid">
+                
+                <div class="price-card">
+                    <h3>Reel / Short Estándar</h3>
+                    <div class="price-tag">$170 <span>MXN</span><br><small style="font-size: 1rem; color:var(--text-muted);">~$9.50 USD</small></div>
+                    <ul class="price-features">
+                        <li>Cortes limpios y dinámicos</li>
+                        <li>Subtítulos interactivos con onda</li>
+                        <li>Zooms estratégicos de reacción</li>
+                        <li>Transiciones fluidas manuales</li>
+                        <li>Con o sin música de fondo</li>
+                    </ul>
+                </div>
+
+                <div class="price-card featured">
+                    <h3>Reel Animado (Anécdotas)</h3>
+                    <div class="price-tag">$230 <span>MXN</span><br><small style="font-size: 1rem; color:var(--text-muted);">~$13.00 USD</small></div>
+                    <ul class="price-features">
+                        <li>Ideal para Storytimes y momentos graciosos</li>
+                        <li>Sincronización de audio avanzada</li>
+                        <li>Animaciones acentuadas en pantalla</li>
+                        <li>Timing cómico de alta retención</li>
+                        <li>Efectos visuales y memes contextuales</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="payments">
+            <h2>Métodos de Pago aceptados</h2>
+            <div class="payment-methods">
+                <div class="payment-item">
+                    <span class="icon">☕</span> Ko-fi
+                </div>
+                <div class="payment-item">
+                    <span class="icon">💳</span> PayPal
+                </div>
+            </div>
+        </section>
+
+        <section id="tos">
+            <h2>Términos del Servicio (TOS)</h2>
+            <div class="tos-block">
+                <h3>Por favor, lee las reglas básicas antes de ordenar:</h3>
+                <ol>
+                    <li><strong>Proceso de cambios:</strong> Cada edición incluye hasta 2 rondas de correcciones o cambios menores sin costo extra.</li>
+                    <li><strong>Material:</strong> El creador debe proporcionar el enlace al directo (VOD) con los minutos exactos (timestamps) o el archivo de audio/video base limpio.</li>
+                    <li><strong>Tiempos de entrega:</strong> Los clips se entregan en un lapso de 3 a 5 días hábiles dependiendo de la complejidad actual de la cola de trabajo.</li>
+                    <li><strong>Uso de portafolio:</strong> Como editor, me reservo el derecho de utilizar los clips terminados de muestra en mis redes sociales y portafolio personal.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contacto / Redes</h2>
+            <p>Si quieres trabajar conmigo o pedir un paquete de videos, mándame un mensaje directo por cualquiera de mis redes oficiales:</p>
+            <div class="social-links">
+                <a href="https://x.com/PorquitoEW" target="_blank" class="btn-social">Twitter / X</a>
+                <a href="https://www.youtube.com/@Porquito_EW" target="_blank" class="btn-social">YouTube</a>
+                <a href="https://www.tiktok.com/@porquito.ew" target="_blank" class="btn-social">TikTok</a>
+                <a href="https://www.instagram.com/porquito.ew/" target="_blank" class="btn-social">Instagram</a>
+                <div class="discord-tag">Discord: santrael_</div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
